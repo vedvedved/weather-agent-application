@@ -1,0 +1,233 @@
+/* ==========================
+   Chat Container
+========================== */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 140px); /* i have kept dynamic height */
+  width: 100%;
+  margin: 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+
+
+/* Tablet/Desktop: center */
+@media (min-width: 768px) {
+  .chat-container {
+    max-width: 600px;
+    height: 70vh;
+    margin: 1rem auto;
+  }
+}
+
+/* Dark Mode */
+.chat-container.dark {
+  background: #1e1e1e;
+  color: #f0f0f0;
+  border-color: #4b0082;
+}
+
+/* ==========================
+   Top Controls
+========================== */
+.top-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.search-input {
+  flex: 1;
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  transition: background 0.3s, color 0.3s, border 0.3s;
+}
+
+.chat-container.dark .search-input {
+  background-color: #3a3a3a;
+  color: #fff;
+  border: 1px solid #555;
+}
+
+/* Icon Buttons */
+.icon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.icon-button:hover {
+  background: rgba(0, 0, 0, 0.05);
+  transform: scale(1.05);
+}
+
+.chat-container.dark .icon-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.icon-button img {
+  width: 20px;
+  height: 20px;
+  filter: invert(15%) sepia(90%) saturate(600%) hue-rotate(220deg);
+}
+
+.chat-container.dark .icon-button img {
+  filter: invert(85%) sepia(20%) saturate(200%) hue-rotate(270deg);
+}
+
+/*  Disabled state */
+.icon-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5; /* or lower, e.g., 0.3 */
+}
+
+.icon-button:disabled img {
+  filter: grayscale(100%);
+  opacity: 0.5;
+}
+
+/* ==========================
+   Messages Area
+========================== */
+.messages {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  background: #f9f9f9;
+  transition: background 0.3s;
+}
+
+.chat-container.dark .messages {
+  background: #2c2c2c;
+}
+
+.message {
+  display: flex;
+  margin-bottom: 0.5rem;
+}
+
+.message.user {
+  justify-content: flex-end;
+}
+
+.message.agent {
+  justify-content: flex-start;
+}
+
+/* Message Bubble */
+.bubble {
+  padding: 0.6rem 1rem;
+  border-radius: 15px;
+  max-width: 70%;
+  word-wrap: break-word;
+}
+
+.user .bubble {
+  background: #cf7bf1;
+  color: white;
+  border-bottom-right-radius: 2px;
+}
+
+.agent .bubble {
+  background: #e5e5ea;
+  color: black;
+  border-bottom-left-radius: 2px;
+}
+
+.chat-container.dark .user .bubble {
+  background: #6a0dad;
+  color: #fff;
+}
+
+.chat-container.dark .agent .bubble {
+  background: #3a3a3a;
+  color: #f0f0f0;
+}
+
+/* ==========================
+   Input Area
+========================== */
+.input-container {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+.chat-container.dark .input-container {
+  border-color: #555;
+}
+
+.input-container input {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline: none;
+  background: #fff;
+  color: #000;
+  transition: background 0.3s, color 0.3s, border 0.3s;
+}
+
+.chat-container.dark .input-container input {
+  background-color: #3a3a3a;
+  color: #fff;
+  border: 1px solid #555;
+}
+
+.input-container button {
+  padding: 0.5rem 1rem;
+  border: none;
+  background: #cf7bf1;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.input-container button:hover {
+  background: #0056b3;
+}
+
+.chat-container.dark .input-container button {
+  background-color: #48007bd3;
+  color: #c7c7c7;
+}
+
+/* ==========================
+   Timestamp
+========================== */
+.timestamp {
+  display: block;
+  font-size: 0.65rem;
+  text-align: right;
+  margin-top: 0.2rem;
+}
+
+.chat-container.dark .timestamp {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.chat-container:not(.dark) .timestamp {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================
+   Search Highlight
+========================== */
+.highlight {
+  background-color: #ffeb3b;
+  color: black;
+}
+
+
